@@ -1,0 +1,28 @@
+#!/bin/bash
+# YOLO Mode - Claude Code Container Runner
+# Runs the AI coding assistant container from any directory
+
+IMAGE_NAME="ai-coding-assistant:latest"
+CONTAINER_NAME="ai-coding-dev-$(basename "$PWD")"
+
+# Show YOLO mode instructions
+echo ""
+echo "🚀 YOLO MODE - Running Claude Code fully autonomous:"
+echo ""
+echo "First time setup (interactive):"
+echo "   claude --dangerously-skip-permissions"
+echo "   (acknowledge the warning, then exit)"
+echo ""
+echo "Then run autonomously:"
+echo "   claude --continue --dangerously-skip-permissions \"your task here\""
+echo ""
+echo "Safer alternative (auto-accept file edits only):"
+echo "   claude --permission-mode acceptEdits"
+echo ""
+
+# Run the container
+docker run -it --rm --name "$CONTAINER_NAME" \
+  -v "$PWD":/workspace \
+  -v "$HOME/.claude2":/home/developer/.claude \
+  -v "$HOME/.claude.json":/home/developer/.claude.json \
+  "$IMAGE_NAME"

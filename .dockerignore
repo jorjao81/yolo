@@ -1,0 +1,21 @@
+# Git
+.git
+.gitignore
+
+# IDE
+.vscode
+.idea
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Documentation
+*.md
+!README.md
+
+# Test files
+test
+tests

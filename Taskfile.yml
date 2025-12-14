@@ -1,0 +1,51 @@
+version: '3'
+
+vars:
+  IMAGE_NAME: ai-coding-assistant
+  IMAGE_TAG: latest
+  CONTAINER_NAME: ai-coding-dev
+
+tasks:
+  default:
+    desc: Show available tasks
+    silent: true
+    cmds:
+      - task --list
+
+  build:
+    desc: Build the container image
+    cmds:
+      - docker build -t {{.IMAGE_NAME}}:{{.IMAGE_TAG}} .
+
+  run:
+    desc: Run the container interactively
+    cmds:
+      - |
+        docker run -it --name {{.CONTAINER_NAME}} \
+          -v {{.PWD}}:/workspace \
+          -v {{.HOME}}/.claude2:/home/developer/.claude \
+          -v {{.HOME}}/.claude.json:/home/developer/.claude.json \
+          {{.IMAGE_NAME}}:{{.IMAGE_TAG}}
+
+  dev:
+    desc: Build and run in one command
+    cmds:
+      - task: build
+      - task: run
+
+  clean:
+    desc: Remove container and image
+    cmds:
+      - docker rm --force {{.CONTAINER_NAME}} 2>/dev/null || true
+      - docker rmi {{.IMAGE_NAME}}:{{.IMAGE_TAG}} 2>/dev/null || true
+
+  rebuild:
+    desc: Clean and rebuild
+    cmds:
+      - task: clean
+      - task: build
+
+  install:
+    desc: Install yolo script to /usr/local/bin
+    cmds:
+      - sudo install -m 755 scripts/yolo /usr/local/bin/yolo
